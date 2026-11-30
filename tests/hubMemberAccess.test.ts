@@ -1,7 +1,7 @@
 import { afterAll, afterEach, beforeAll, describe, expect, spyOn, test } from 'bun:test';
 import axios from 'axios';
 import { apiClient } from '@/services/api/client';
-import { CLAUDE_MANUAL_CODE_PATTERN, fetchHubAccess } from '@/services/api/hub';
+import { CLAUDE_MANUAL_CODE_PATTERN, fetchHubAccess, isHttpsUrl } from '@/services/api/hub';
 import { parseWhoami, useAccessStore } from '@/stores/useAccessStore';
 import { useAuthStore } from '@/stores/useAuthStore';
 import { useConfigStore } from '@/stores/useConfigStore';
@@ -165,4 +165,20 @@ test('a Claude manual code is <code>#<state>', () => {
   expect(CLAUDE_MANUAL_CODE_PATTERN.test('a-b.c_d#E-f_g.h')).toBe(true);
   expect(CLAUDE_MANUAL_CODE_PATTERN.test('abc123')).toBe(false);
   expect(CLAUDE_MANUAL_CODE_PATTERN.test('http://localhost:54545/callback?code=a#b')).toBe(false);
+});
+
+test('only https login links are followed', () => {
+  expect(isHttpsUrl('https://claude.ai/oauth/authorize?x=1')).toBe(true);
+  expect(isHttpsUrl('https://auth.openai.com/codex/device')).toBe(true);
+  for (const bad of [
+    'javascript:alert(1)',
+    'data:text/html,x',
+    'http://claude.ai',
+    'about:blank',
+    '',
+    'not a url',
+    42,
+  ]) {
+    expect(isHttpsUrl(bad)).toBe(false);
+  }
 });
