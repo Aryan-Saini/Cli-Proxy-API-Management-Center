@@ -76,7 +76,9 @@ export function OAuthPage() {
     providerCards,
     isFocused: (provider) => focusedRef.current === provider,
   });
-  // my-changes: members add Claude and Codex through the gateway's smooth flows.
+  // my-changes: Claude and Codex add through the hub's smooth flows (manual code / device code),
+  // for admin and members alike; the classic flow runs when the hub lacks them. Members do not
+  // get the login proxy field or the Vertex upload.
   const isMember = useIsMember();
   const [hubDialogOpen, setHubDialogOpen] = useState(false);
   const startClassic = (provider: HubAddProvider) => {
@@ -152,7 +154,8 @@ export function OAuthPage() {
           : undefined;
 
   const openProvider = (card: OAuthProviderCard) => {
-    if (isMember && isHubAddProvider(card.id) && !flows.states[card.id]?.status) {
+    // A login proxy only works with the classic flow, so it keeps the classic path.
+    if (isHubAddProvider(card.id) && !flows.states[card.id]?.status && !flows.loginProxy.trim()) {
       // Same click: Claude's login tab must open synchronously here.
       if (!hubFlow.flow || hubFlow.flow.provider !== card.id) hubFlow.start(card.id);
       setHubDialogOpen(true);
