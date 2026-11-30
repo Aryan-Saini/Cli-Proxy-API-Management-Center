@@ -38,6 +38,7 @@ import {
 } from '@/components/ui/icons';
 import { INLINE_LOGO_JPEG } from '@/assets/logoInline';
 import {
+  useAccessStore,
   useAuthStore,
   useLoginTransitionStore,
   useConfigStore,
@@ -324,6 +325,8 @@ export function MainLayout() {
   const connectionStatus = useAuthStore((state) => state.connectionStatus);
   const apiBase = useAuthStore((state) => state.apiBase);
   const supportsPlugin = useAuthStore((state) => state.supportsPlugin);
+  const access = useAccessStore((state) => state.access);
+  const isMember = access.role === 'member';
 
   const fetchConfig = useConfigStore((state) => state.fetchConfig);
   const clearCache = useConfigStore((state) => state.clearCache);
@@ -679,12 +682,16 @@ export function MainLayout() {
           metaKey: 'nav_meta.quota_management',
           icon: sidebarIcons.quota,
         },
-        {
-          path: '/logs',
-          labelKey: 'nav.logs',
-          metaKey: 'nav_meta.logs',
-          icon: sidebarIcons.logs,
-        },
+        ...(isMember
+          ? []
+          : [
+              {
+                path: '/logs',
+                labelKey: 'nav.logs',
+                metaKey: 'nav_meta.logs',
+                icon: sidebarIcons.logs,
+              },
+            ]),
       ],
     },
     {
@@ -1046,6 +1053,14 @@ export function MainLayout() {
         </div>
 
         <div className="header-actions floating-actions">
+          {access.role === 'member' && (
+            <span
+              className="member-signed-in"
+              title={t('member.signed_in_as', { label: access.label })}
+            >
+              {t('member.signed_in_as', { label: access.label })}
+            </span>
+          )}
           <Button
             variant="ghost"
             size="sm"

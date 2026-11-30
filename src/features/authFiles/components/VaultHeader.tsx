@@ -15,7 +15,8 @@ export type VaultHeaderProps = {
   refreshing: boolean;
   uploading: boolean;
   disableControls: boolean;
-  onUpload: () => void;
+  /** Omitted for member sessions: uploading raw auth files is admin-only. */
+  onUpload?: () => void;
   onRefresh: () => void;
   refreshingCredentials?: boolean;
   credentialRefreshDisabled?: boolean;
@@ -110,15 +111,17 @@ export function VaultHeader(props: VaultHeaderProps) {
           <IconRefreshCw size={14} className={refreshing ? styles.spinning : undefined} />
           {t('common.refresh')}
         </button>
-        <button
-          type="button"
-          className={styles.primaryAction}
-          onClick={onUpload}
-          disabled={disableControls || uploading}
-        >
-          {uploading ? <LoadingSpinner size={14} /> : <IconUpload size={15} />}
-          {t('auth_files.upload_button')}
-        </button>
+        {onUpload && (
+          <button
+            type="button"
+            className={styles.primaryAction}
+            onClick={onUpload}
+            disabled={disableControls || uploading}
+          >
+            {uploading ? <LoadingSpinner size={14} /> : <IconUpload size={15} />}
+            {t('auth_files.upload_button')}
+          </button>
+        )}
       </div>
     </header>
   );

@@ -11,6 +11,8 @@ import { useTranslation } from 'react-i18next';
 import { AutocompleteInput } from '@/components/ui/AutocompleteInput';
 import { Button } from '@/components/ui/Button';
 import { EmptyState } from '@/components/ui/EmptyState';
+import { MemberForbiddenState } from '@/components/common/MemberForbidden';
+import { isForbiddenText } from '@/stores/useAccessStore';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { useHeaderRefresh } from '@/hooks/useHeaderRefresh';
 import { useRevealGroup } from '@/hooks/motion';
@@ -340,6 +342,9 @@ export function RoutingPage() {
           ))}
         </div>
       );
+    }
+    if (error !== null && !board && isForbiddenText(error)) {
+      return <MemberForbiddenState message={error} />;
     }
     if (error !== null && !board) {
       return (

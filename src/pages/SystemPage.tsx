@@ -22,6 +22,7 @@ import {
   IconSlidersHorizontal,
 } from '@/components/ui/icons';
 import {
+  isMemberSession,
   useAuthStore,
   useConfigStore,
   useNotificationStore,
@@ -291,6 +292,8 @@ export function SystemPage() {
   };
 
   const openRequestLogModal = useCallback(() => {
+    // my-changes: request logging is an admin setting.
+    if (isMemberSession()) return;
     setRequestLogTouched(false);
     setRequestLogDraft(requestLogEnabled);
     setRequestLogModalOpen(true);
