@@ -2,6 +2,7 @@ import { useEffect, useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Modal } from '@/components/ui/Modal';
 import { IconExternalLink } from '@/components/ui/icons';
+import { isHttpsUrl } from '@/services/api/hub';
 import type { HubAddState } from '../hooks/useHubAddFlow';
 import { CopyButton } from './CopyButton';
 import { DialogTitle, type DialogHeading } from './OAuthFlowDialog';
@@ -138,14 +139,15 @@ function ClaudeSteps({ flow, onCodeChange, onSubmitCode }: HubAddDialogProps) {
   const inputId = useId();
   const feedbackId = useId();
   const busy = flow.phase === 'submitting' || flow.phase === 'finishing';
-  const url = flow.url ?? '';
+  // Never link, copy or open anything but https (the hook already refuses other links).
+  const url = isHttpsUrl(flow.url) ? flow.url : '';
 
   return (
     <ol className={flowStyles.steps}>
       <li className={flowStyles.step}>
         <span className={flowStyles.stepIndex} aria-hidden="true" />
         <div className={flowStyles.stepBody}>
-          {flow.tabBlocked ? (
+          {flow.tabBlocked && url ? (
             <span className={flowStyles.stepTitle}>
               {t('hub_add.claude_tab_blocked')}{' '}
               <a
@@ -163,7 +165,7 @@ function ClaudeSteps({ flow, onCodeChange, onSubmitCode }: HubAddDialogProps) {
           )}
           <p className={styles.inlineNote}>
             {t('hub_add.claude_other_account')}{' '}
-            <CopyButton value={url} label={t('hub_add.copy_login_link')} showLabel />{' '}
+            {url && <CopyButton value={url} label={t('hub_add.copy_login_link')} showLabel />}{' '}
             {t('hub_add.into_private_window')}
           </p>
         </div>
@@ -224,7 +226,8 @@ function ClaudeSteps({ flow, onCodeChange, onSubmitCode }: HubAddDialogProps) {
 
 function CodexSteps({ flow, onClassic }: HubAddDialogProps) {
   const { t } = useTranslation();
-  const url = flow.url ?? '';
+  // Never link, copy or open anything but https (the hook already refuses other links).
+  const url = isHttpsUrl(flow.url) ? flow.url : '';
   return (
     <>
       <ol className={flowStyles.steps}>
@@ -247,7 +250,8 @@ function CodexSteps({ flow, onClassic }: HubAddDialogProps) {
               <button
                 type="button"
                 className={flowStyles.primary}
-                onClick={() => window.open(url, '_blank', 'noopener,noreferrer')}
+                disabled={!url}
+                onClick={() => url && window.open(url, '_blank', 'noopener,noreferrer')}
               >
                 {t('hub_add.codex_open_login')}
                 <IconExternalLink size={14} aria-hidden="true" />

@@ -53,6 +53,19 @@ export const isDeviceLogin = (value: unknown): value is HubDeviceLogin =>
   Boolean(readString(value.state)) &&
   Boolean(readString(value.user_code));
 
+/**
+ * Login links from the hub are only ever followed, copied or linked when they are https. The
+ * admin page has no CSP, so a `javascript:` or `data:` link must never reach a tab or an href.
+ */
+export const isHttpsUrl = (value: unknown): value is string => {
+  if (typeof value !== 'string') return false;
+  try {
+    return new URL(value).protocol === 'https:';
+  } catch {
+    return false;
+  }
+};
+
 /** A Claude manual-login code is `<code>#<state>`, as shown on Anthropic's page. */
 export const CLAUDE_MANUAL_CODE_PATTERN = /^[\w.-]+#[\w.-]+$/;
 
