@@ -13,6 +13,8 @@ import { ObfuscatedStorageService } from '@/services/storage/secureStorage';
 import { apiClient } from '@/services/api/client';
 import { LegacyBackendError, probeLegacyBackend } from '@/services/api/legacyBackendProbe';
 import { useNotificationStore } from './useNotificationStore';
+import { fetchHubAccess } from '@/services/api/hub';
+import { useAccessStore } from './useAccessStore';
 import { useConfigStore } from './useConfigStore';
 import { useModelsStore } from './useModelsStore';
 import { useQuotaStore } from './useQuotaStore';
@@ -122,6 +124,7 @@ export const useAuthStore = create<AuthStoreState>()(
         const isCurrentAttempt = () => attempt === apiClient.getConnectionRevision();
 
         try {
+          useAccessStore.getState().reset();
           set({
             connectionStatus: 'connecting',
             serverVersion: null,
@@ -134,18 +137,33 @@ export const useAuthStore = create<AuthStoreState>()(
           useQuotaStore.getState().clearCodexCreditOverageOperations();
 
           // 测试连接 - 获取配置。只在 v8 路由不存在时诊断旧版后端。
+          let configForbidden: unknown = null;
           try {
             await useConfigStore.getState().fetchConfig(true);
           } catch (error) {
+            const status = (error as { status?: number })?.status;
             if (
-              (error as { status?: number })?.status === 404 &&
+              status === 404 &&
               isCurrentAttempt() &&
               (await probeLegacyBackend(apiBase, managementKey)) &&
               isCurrentAttempt()
             ) {
               throw new LegacyBackendError();
             }
-            throw error;
+            // A member gateway may refuse the config; whoami below decides.
+            if (status !== 403) throw error;
+            configForbidden = error;
+          }
+
+          // my-changes: member or admin. The real hub has no whoami, so it stays admin.
+          const access = await fetchHubAccess(apiBase, managementKey);
+          if (!isCurrentAttempt()) {
+            throw new Error('Connection changed during login');
+          }
+          if (configForbidden && access.role !== 'member') throw configForbidden;
+          useAccessStore.getState().setAccess(access);
+          if (configForbidden instanceof Error) {
+            useAccessStore.getState().noteForbidden(configForbidden.message);
           }
 
           if (!isCurrentAttempt()) {
@@ -177,6 +195,7 @@ export const useAuthStore = create<AuthStoreState>()(
         restoreSessionPromise = null;
         useNotificationStore.getState().clearSession();
         apiClient.setConfig({ apiBase: '', managementKey: '' }, { newSession: true });
+        useAccessStore.getState().reset();
         useConfigStore.getState().clearCache();
         useModelsStore.getState().clearCache();
         useQuotaStore.getState().clearQuotaCache();

@@ -22,7 +22,8 @@ export type BatchActionBarProps = {
   onSelectFiltered: () => void;
   onInvertPage: () => void;
   onDeselectAll: () => void;
-  onDownload: () => void;
+  /** Omitted for member sessions: downloading auth files is admin-only. */
+  onDownload?: () => void;
   onEnable: () => void;
   onDisable: () => void;
   onDelete: () => void;
@@ -183,14 +184,16 @@ export function BatchActionBar(props: BatchActionBarProps) {
           </Button>
         </div>
         <div className={styles.right}>
-          <Button
-            variant="secondary"
-            size="sm"
-            onClick={onDownload}
-            disabled={disableControls || selectionCount === 0}
-          >
-            {t('auth_files.batch_download')}
-          </Button>
+          {onDownload && (
+            <Button
+              variant="secondary"
+              size="sm"
+              onClick={onDownload}
+              disabled={disableControls || selectionCount === 0}
+            >
+              {t('auth_files.batch_download')}
+            </Button>
+          )}
           <Button size="sm" onClick={onEnable} disabled={batchStatusDisabled}>
             {t('auth_files.batch_enable')}
           </Button>

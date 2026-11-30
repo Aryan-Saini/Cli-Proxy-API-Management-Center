@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { computeApiUrl, normalizeApiBase } from '../src/utils/connection';
+import { basePathFromPathname, computeApiUrl, normalizeApiBase } from '../src/utils/connection';
 import { resolvePluginAssetURL } from '../src/features/plugins/pluginResources';
 
 describe('v8-only management connections', () => {
@@ -11,6 +11,17 @@ describe('v8-only management connections', () => {
   ])('normalizes %s without changing the deployment prefix', (input, expected) => {
     expect(normalizeApiBase(input)).toBe(expected);
     expect(computeApiUrl(input)).toBe(`${expected}/v8/management`);
+  });
+
+  test.each([
+    ['/management.html', ''],
+    ['/', ''],
+    ['/hub/', '/hub'],
+    ['/hub', '/hub'],
+    ['/hub/index.html', '/hub'],
+    ['/a/b/management.html', '/a/b'],
+  ])('keeps the serving directory of %s as the base path', (pathname, expected) => {
+    expect(basePathFromPathname(pathname)).toBe(expected);
   });
 
   test('does not create a URL for empty input', () => {

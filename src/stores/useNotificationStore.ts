@@ -8,6 +8,7 @@ import type { ReactNode } from 'react';
 import type { Notification, NotificationType } from '@/types';
 import { generateId } from '@/utils/helpers';
 import { NOTIFICATION_DURATION_MS } from '@/utils/constants';
+import { isForbiddenText, isMemberSession } from './useAccessStore';
 
 interface ConfirmationOptions {
   title?: string;
@@ -52,16 +53,21 @@ export const useNotificationStore = create<NotificationState>((set) => ({
 
   showNotification: (message, type = 'info', duration = NOTIFICATION_DURATION_MS) => {
     const id = generateId();
+    // Member sessions: a gateway 403 is expected, so it reads as a notice, and the same text
+    // never stacks up while one copy is still on screen.
+    const member = isMemberSession();
     const notification: Notification = {
       id,
       message,
-      type,
+      type: member && type === 'error' && isForbiddenText(message) ? 'warning' : type,
       duration,
     };
 
-    set((state) => ({
-      notifications: [...state.notifications, notification],
-    }));
+    set((state) =>
+      member && state.notifications.some((existing) => existing.message === message)
+        ? state
+        : { notifications: [...state.notifications, notification] }
+    );
 
     // NotificationContainer owns readable-time expiry and cleans up timers on unmount.
     // Keeping timers out of the store allows hover/focus/hidden-tab pauses.
