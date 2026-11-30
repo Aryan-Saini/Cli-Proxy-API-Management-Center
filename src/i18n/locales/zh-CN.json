@@ -2672,6 +2672,7 @@
     "success_unknown": "The account is on the hub",
     "expired": "This login expired. Start again.",
     "failed": "The login did not finish.",
-    "retry": "Try again"
+    "retry": "Try again",
+    "unsafe_link": "The hub sent a login link that is not https, so it was not opened."
   }
 }

@@ -17,6 +17,7 @@ import {
   CLAUDE_MANUAL_CODE_PATTERN,
   hubApi,
   isDeviceLogin,
+  isHttpsUrl,
   isManualLogin,
   type HubAuthStatus,
 } from '@/services/api/hub';
@@ -193,6 +194,15 @@ export function useHubAddFlow({ onClassic, onAdded }: UseHubAddFlowOptions) {
             runClassic(provider);
             return;
           }
+          if (!isHttpsUrl(login.url)) {
+            tab?.close();
+            void hubApi.cancel(login.state).catch(() => undefined);
+            patch(attempt, {
+              phase: 'error',
+              error: callbacksRef.current.t('hub_add.unsafe_link'),
+            });
+            return;
+          }
           const opened = Boolean(tab && !tab.closed);
           if (tab && opened) tab.location.href = login.url;
           patch(attempt, {
@@ -224,6 +234,11 @@ export function useHubAddFlow({ onClassic, onAdded }: UseHubAddFlowOptions) {
             void hubApi.cancel(login.state).catch(() => undefined);
           }
           runClassic(provider);
+          return;
+        }
+        if (!isHttpsUrl(login.url)) {
+          void hubApi.cancel(login.state).catch(() => undefined);
+          patch(attempt, { phase: 'error', error: callbacksRef.current.t('hub_add.unsafe_link') });
           return;
         }
         patch(attempt, {
