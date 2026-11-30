@@ -12,7 +12,7 @@ import { useTranslation } from 'react-i18next';
 import { apiClient, authFilesApi, type AuthFileFieldsPatch } from '@/services/api';
 import { notifyAuthFilesChanged } from '@/features/authFiles/authFilesEvents';
 import type { AuthFileItem } from '@/types';
-import { useNotificationStore } from '@/stores';
+import { isMemberSession, useNotificationStore } from '@/stores';
 import {
   applyAuthFileWebsockets,
   applyAuthFileUsingApi,
@@ -562,6 +562,32 @@ export function useAuthFilesPrefixProxyEditor(
       headersTouched: false,
       headersError: null,
     });
+
+    if (isMemberSession()) {
+      // my-changes: members never download the file. Priority, weight and note are edited
+      // against the listing's values; every other field stays untouched.
+      const json: Record<string, unknown> = { type: file.type ?? file.provider };
+      if (file.priority !== undefined) json.priority = file.priority;
+      if (file.weight !== undefined) json.weight = file.weight;
+      if (typeof file.note === 'string') json.note = file.note;
+      const priority = parsePriorityValue(json.priority);
+      const weight = readCredentialWeight(json.weight);
+      setPrefixProxyEditor((prev) => {
+        if (!prev || prev.fileName !== name) return prev;
+        return {
+          ...prev,
+          loading: false,
+          originalText: JSON.stringify(json),
+          rawText: JSON.stringify(json),
+          json,
+          policy: readCredentialPolicy(json),
+          priority: priority !== undefined ? String(priority) : '',
+          weight: weight !== undefined ? String(weight) : '',
+          note: typeof json.note === 'string' ? json.note : '',
+        };
+      });
+      return;
+    }
 
     try {
       const rawText = await authFilesApi.downloadText(name);

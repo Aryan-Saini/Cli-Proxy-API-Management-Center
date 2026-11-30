@@ -7,6 +7,8 @@ import { useRevealOnScroll } from '@/hooks/motion';
 import { usePageTransitionLayer } from '@/components/common/PageTransitionLayer';
 import { Button } from '@/components/ui/Button';
 import { EmptyState } from '@/components/ui/EmptyState';
+import { MemberForbiddenState } from '@/components/common/MemberForbidden';
+import { isForbiddenText } from '@/stores/useAccessStore';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { StackedColumns } from '@/components/ui/StackedColumns';
 import { readCardLayout, writeCardLayout, type CardLayout } from '@/components/ui/cardLayout';
@@ -58,7 +60,13 @@ import {
 } from '@/features/authFiles/uiState';
 import { QUOTA_ADAPTERS } from '@/features/quota/providers';
 import type { QuotaStore } from '@/features/quota/providers/types';
-import { useAuthStore, useNotificationStore, useQuotaStore, useThemeStore } from '@/stores';
+import {
+  useAuthStore,
+  useIsMember,
+  useNotificationStore,
+  useQuotaStore,
+  useThemeStore,
+} from '@/stores';
 import styles from './AuthFilesPage.module.scss';
 
 const DEFAULT_REGULAR_PAGE_SIZE = 9;
@@ -85,6 +93,8 @@ export function AuthFilesPage() {
   const { t } = useTranslation();
   const showNotification = useNotificationStore((state) => state.showNotification);
   const connectionStatus = useAuthStore((state) => state.connectionStatus);
+  // my-changes: members cannot upload, download or delete everything at once.
+  const isMember = useIsMember();
   const resolvedTheme: ResolvedTheme = useThemeStore((state) => state.resolvedTheme);
   const pageTransitionLayer = usePageTransitionLayer();
   const isCurrentLayer = pageTransitionLayer ? pageTransitionLayer.status === 'current' : true;
@@ -588,7 +598,7 @@ export function AuthFilesPage() {
             }
       }
       onShowModels={showModels}
-      onDownload={handleDownload}
+      onDownload={isMember ? undefined : handleDownload}
       onManualRefresh={handleManualRefresh}
       onCooldownReset={handleCooldownReset}
       onOpenPrefixProxyEditor={openPrefixProxyEditor}
@@ -611,21 +621,23 @@ export function AuthFilesPage() {
         refreshing={refreshing}
         uploading={uploading}
         disableControls={disableControls}
-        onUpload={handleUploadClick}
+        onUpload={isMember ? undefined : handleUploadClick}
         onRefresh={() => void handleHeaderRefresh()}
         refreshingCredentials={refreshingAllCredentials}
         credentialRefreshDisabled={Object.keys(manualRefreshing).length > 0}
         onRefreshCredentials={handleRefreshAllCredentials}
       />
       <AuthFileRefreshResults results={refreshResults} onClose={closeRefreshResults} />
-      <input
-        ref={fileInputRef}
-        type="file"
-        accept=".json,application/json"
-        multiple
-        style={{ display: 'none' }}
-        onChange={handleFileChange}
-      />
+      {!isMember && (
+        <input
+          ref={fileInputRef}
+          type="file"
+          accept=".json,application/json"
+          multiple
+          style={{ display: 'none' }}
+          onChange={handleFileChange}
+        />
+      )}
 
       <VaultPulse files={files} statusBarCache={statusBarCache} />
 
@@ -661,14 +673,16 @@ export function AuthFilesPage() {
           deleteLabel={deleteAllButtonLabel}
           deleteDisabled={disableControls || loading || deletingAll || selectableNames.length === 0}
           deleteLoading={deletingAll}
-          onDelete={() => batchDelete(selectableNames)}
+          onDelete={isMember ? undefined : () => batchDelete(selectableNames)}
         />
 
-        {error && (
+        {error && isForbiddenText(error) ? (
+          <MemberForbiddenState message={error} />
+        ) : error ? (
           <div className={styles.errorBanner} role="alert">
             {error}
           </div>
-        )}
+        ) : null}
 
         {loading ? (
           <div className={gridClasses} aria-hidden="true">
@@ -682,13 +696,15 @@ export function AuthFilesPage() {
             description={t('auth_files.empty_desc')}
             action={
               <div className={styles.emptyActions}>
-                <Button
-                  size="sm"
-                  onClick={handleUploadClick}
-                  disabled={disableControls || uploading}
-                >
-                  {t('auth_files.upload_button')}
-                </Button>
+                {!isMember && (
+                  <Button
+                    size="sm"
+                    onClick={handleUploadClick}
+                    disabled={disableControls || uploading}
+                  >
+                    {t('auth_files.upload_button')}
+                  </Button>
+                )}
                 <Button variant="ghost" size="sm" onClick={() => navigate('/oauth')}>
                   {t('auth_files.empty_oauth_link')}
                 </Button>
@@ -797,6 +813,7 @@ export function AuthFilesPage() {
         onCopyText={copyTextWithNotification}
         onSave={handlePrefixProxySave}
         onChange={handlePrefixProxyChange}
+        memberMode={isMember}
       />
 
       <BatchActionBar
@@ -809,7 +826,7 @@ export function AuthFilesPage() {
         onSelectFiltered={() => selectAllVisible(sorted)}
         onInvertPage={() => invertVisibleSelection(pageItems)}
         onDeselectAll={deselectAll}
-        onDownload={() => void batchDownload(selectedNames)}
+        onDownload={isMember ? undefined : () => void batchDownload(selectedNames)}
         onEnable={() => batchSetStatus(selectedNames, true)}
         onDisable={() => batchSetStatus(selectedNames, false)}
         onDelete={() => batchDelete(selectedNames)}

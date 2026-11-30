@@ -56,7 +56,8 @@ export type AuthFileCardProps = {
   entranceDelayMs?: number | null;
   onRecovery?: (file: AuthFileItem) => void;
   onShowModels: (file: AuthFileItem) => void;
-  onDownload: (name: string) => void;
+  /** Omitted for member sessions: downloading auth files is admin-only. */
+  onDownload?: (name: string) => void;
   onManualRefresh: (file: AuthFileItem) => void;
   onCooldownReset: (file: AuthFileItem) => void;
   onOpenPrefixProxyEditor: (file: AuthFileItem) => void;
@@ -326,16 +327,18 @@ export function AuthFileCard(props: AuthFileCardProps) {
                   {isManualRefreshing ? <LoadingSpinner size={14} /> : <IconRefreshCw size={15} />}
                 </Button>
               )}
-              <Button
-                variant="secondary"
-                size="sm"
-                onClick={() => onDownload(file.name)}
-                className={styles.iconButton}
-                title={t('auth_files.download_button')}
-                disabled={disableControls}
-              >
-                <IconDownload size={15} />
-              </Button>
+              {onDownload && (
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  onClick={() => onDownload(file.name)}
+                  className={styles.iconButton}
+                  title={t('auth_files.download_button')}
+                  disabled={disableControls}
+                >
+                  <IconDownload size={15} />
+                </Button>
+              )}
               <Button
                 variant="secondary"
                 size="sm"
