@@ -10,7 +10,7 @@ import {
   IconSidebarSystem,
 } from '@/components/ui/icons';
 import { InfoTip } from '@/components/ui/Tooltip';
-import { useAuthStore } from '@/stores';
+import { useAuthStore, useIsMember } from '@/stores';
 import { useHeaderRefresh } from '@/hooks/useHeaderRefresh';
 import { formatCompactNumber, formatDateValue, formatPercent } from '@/utils/format';
 import { useDashboardOverview } from './hooks/useDashboardOverview';
@@ -39,6 +39,7 @@ const formatHeadline = (value: number): string =>
 export function DashboardPage() {
   const { t, i18n } = useTranslation();
   const serverVersion = useAuthStore((state) => state.serverVersion);
+  const isMember = useIsMember();
   const serverBuildDate = useAuthStore((state) => state.serverBuildDate);
 
   const { connectionStatus, connected, config, counts, traffic, providers, credentials, refresh } =
@@ -199,11 +200,16 @@ export function DashboardPage() {
       icon: <IconSidebarQuota size={20} />,
       title: t('nav.quota_management'),
     },
-    {
-      to: '/logs',
-      icon: <IconSidebarLogs size={20} />,
-      title: t('nav.logs'),
-    },
+    // my-changes: members have no logs viewer.
+    ...(isMember
+      ? []
+      : [
+          {
+            to: '/logs',
+            icon: <IconSidebarLogs size={20} />,
+            title: t('nav.logs'),
+          },
+        ]),
     {
       to: '/system',
       icon: <IconSidebarSystem size={20} />,
@@ -237,12 +243,14 @@ export function DashboardPage() {
             <Link to="/ai-providers" className={styles.primaryAction}>
               {t('dashboard.cta_manage_providers')}
             </Link>
-            <Link to="/logs" className={styles.ghostAction}>
-              {t('dashboard.cta_inspect_logs')}{' '}
-              <span className={styles.linkArrow} aria-hidden="true">
-                →
-              </span>
-            </Link>
+            {!isMember && (
+              <Link to="/logs" className={styles.ghostAction}>
+                {t('dashboard.cta_inspect_logs')}{' '}
+                <span className={styles.linkArrow} aria-hidden="true">
+                  →
+                </span>
+              </Link>
+            )}
           </div>
         </div>
 

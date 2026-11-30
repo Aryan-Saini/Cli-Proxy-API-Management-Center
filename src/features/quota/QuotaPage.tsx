@@ -14,6 +14,8 @@ import { authFilesApi } from '@/services/api';
 import { Button } from '@/components/ui/Button';
 import { CardLayoutSwitch } from '@/components/ui/CardLayoutSwitch';
 import { EmptyState } from '@/components/ui/EmptyState';
+import { MemberForbiddenState } from '@/components/common/MemberForbidden';
+import { isForbiddenText } from '@/stores/useAccessStore';
 import { IconSearch, IconX } from '@/components/ui/icons';
 import { Select } from '@/components/ui/Select';
 import { Skeleton } from '@/components/ui/Skeleton';
@@ -449,11 +451,13 @@ export function QuotaPage() {
           </div>
         </div>
 
-        {error && (
+        {error && isForbiddenText(error) ? (
+          <MemberForbiddenState message={error} />
+        ) : error ? (
           <div className={styles.errorBanner} role="alert">
             {error}
           </div>
-        )}
+        ) : null}
 
         {loading ? (
           <div className={styles.grid} aria-hidden="true">

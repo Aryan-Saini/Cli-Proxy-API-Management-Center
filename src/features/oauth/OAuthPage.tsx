@@ -2,7 +2,7 @@ import { useId, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import { useRevealGroup } from '@/hooks/motion';
-import { useAuthStore, useThemeStore } from '@/stores';
+import { useAuthStore, useIsMember, useThemeStore } from '@/stores';
 import iconVertex from '@/assets/icons/vertex.svg';
 import iconCodex from '@/assets/icons/codex.svg';
 import { KIMI_DISPLAY_NAME } from '@/features/providers/kimi';
@@ -13,6 +13,13 @@ import { SponsorCard, type SponsorCardSite } from './components/SponsorCard';
 import { OAuthFlowDialog, type DialogHeading } from './components/OAuthFlowDialog';
 import { VertexImportDialog } from './components/VertexImportDialog';
 import { SiwcBindDialog } from './components/SiwcBindDialog';
+import { HubAddDialog } from './components/HubAddDialog';
+import {
+  isHubAddProvider,
+  useHubAccountEmails,
+  useHubAddFlow,
+  type HubAddProvider,
+} from './hooks/useHubAddFlow';
 import {
   useOAuthFlows,
   usePluginOAuthProviders,
@@ -69,6 +76,24 @@ export function OAuthPage() {
     providerCards,
     isFocused: (provider) => focusedRef.current === provider,
   });
+  // my-changes: members add Claude and Codex through the gateway's smooth flows.
+  const isMember = useIsMember();
+  const [hubDialogOpen, setHubDialogOpen] = useState(false);
+  const startClassic = (provider: HubAddProvider) => {
+    focusedRef.current = provider;
+    setDialog({ kind: 'oauth', id: provider });
+    setHubDialogOpen(false);
+    setDialogOpen(true);
+    void flows.startAuth(provider);
+  };
+  const hubFlow = useHubAddFlow({
+    onClassic: startClassic,
+    onAdded: flows.recordCredentialAdded,
+  });
+  const hubEmails = useHubAccountEmails(
+    hubDialogOpen && hubFlow.flow ? hubFlow.flow.provider : null,
+    hubFlow.flow?.phase === 'success'
+  );
   const vertexImport = useVertexImport({
     isFocused: () => focusedRef.current === VERTEX_DIALOG_ID,
     onCredentialAdded: flows.recordCredentialAdded,
@@ -109,6 +134,14 @@ export function OAuthPage() {
       ? { url: card.sponsor.signUpUrl, label: t('auth_login.kimi_sign_up_button') }
       : undefined;
 
+  const hubTileStatus = (id: string): ProviderFlowState['status'] => {
+    const flow = hubFlow.flow;
+    if (!flow || flow.provider !== id) return undefined;
+    if (flow.phase === 'success') return 'success';
+    if (flow.phase === 'error' || flow.phase === 'expired') return 'error';
+    return 'waiting';
+  };
+
   const tileStatusLabel = (status: ProviderFlowState['status']) =>
     status === 'waiting'
       ? t('auth_login.tile_waiting')
@@ -119,6 +152,12 @@ export function OAuthPage() {
           : undefined;
 
   const openProvider = (card: OAuthProviderCard) => {
+    if (isMember && isHubAddProvider(card.id) && !flows.states[card.id]?.status) {
+      // Same click: Claude's login tab must open synchronously here.
+      if (!hubFlow.flow || hubFlow.flow.provider !== card.id) hubFlow.start(card.id);
+      setHubDialogOpen(true);
+      return;
+    }
     focusedRef.current = card.id;
     setDialog({ kind: 'oauth', id: card.id });
     setDialogOpen(true);
@@ -165,7 +204,7 @@ export function OAuthPage() {
   });
 
   const renderTile = (card: OAuthProviderCard, index: number) => {
-    const status = flows.states[card.id]?.status;
+    const status = flows.states[card.id]?.status ?? hubTileStatus(card.id);
     return (
       <ProviderTile
         key={card.id}
@@ -192,11 +231,13 @@ export function OAuthPage() {
       />
 
       {/* 可选登录代理：在点磁贴之前设好，不改变一键登录的快路径 */}
-      <LoginProxyField
-        value={flows.loginProxy}
-        rejectedValue={flows.loginProxyRejected}
-        onChange={flows.setLoginProxy}
-      />
+      {!isMember && (
+        <LoginProxyField
+          value={flows.loginProxy}
+          rejectedValue={flows.loginProxyRejected}
+          onChange={flows.setLoginProxy}
+        />
+      )}
 
       {/* 赞助商独占首行：一张品牌卡收拢两站入口，其余提供商在下方紧凑网格 */}
       {sponsorCards.length > 0 && (
@@ -219,13 +260,15 @@ export function OAuthPage() {
           {t('auth_login.other_login_methods')}
         </h2>
         <div className={styles.grid}>
-          <ProviderTile
-            label={VERTEX_LABEL}
-            caption={t('vertex_import.file_label')}
-            icon={iconVertex}
-            index={regularCards.length + tileIndexOffset}
-            onOpen={openVertex}
-          />
+          {!isMember && (
+            <ProviderTile
+              label={VERTEX_LABEL}
+              caption={t('vertex_import.file_label')}
+              icon={iconVertex}
+              index={regularCards.length + tileIndexOffset}
+              onOpen={openVertex}
+            />
+          )}
           <ProviderTile
             label={t('siwc.bind')}
             caption={t('siwc.tile_caption')}
@@ -254,6 +297,29 @@ export function OAuthPage() {
           onClose={closeDialog}
         />
       )}
+
+      {hubFlow.flow &&
+        (() => {
+          const hubCard = providerCards.find((card) => card.id === hubFlow.flow?.provider);
+          if (!hubCard) return null;
+          return (
+            <HubAddDialog
+              open={hubDialogOpen}
+              heading={headingOf(hubCard)}
+              flow={hubFlow.flow}
+              emails={hubEmails}
+              onCodeChange={hubFlow.setCode}
+              onSubmitCode={() => void hubFlow.submitCode()}
+              onRetry={() => hubFlow.start(hubFlow.flow?.provider ?? 'anthropic')}
+              onClassic={hubFlow.switchToClassic}
+              onViewAuthFiles={viewAuthFiles}
+              onClose={() => {
+                hubFlow.dismissIfDone();
+                setHubDialogOpen(false);
+              }}
+            />
+          );
+        })()}
 
       <VertexImportDialog
         open={dialogOpen && dialog?.kind === 'vertex'}

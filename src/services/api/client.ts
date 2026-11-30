@@ -16,6 +16,7 @@ import {
 import { isRecord } from '@/utils/helpers';
 import { computeApiUrl } from '@/utils/connection';
 import { parseApiErrorResponse } from './apiError';
+import { isMemberSession, useAccessStore } from '@/stores/useAccessStore';
 
 class ApiClient {
   private instance: AxiosInstance;
@@ -52,6 +53,15 @@ class ApiClient {
     } else {
       this.instance.defaults.timeout = REQUEST_TIMEOUT_MS;
     }
+  }
+
+  /**
+   * Absolute `<base>/v0/management<path>` URL on the current connection (my-changes). Only for
+   * the hub gateway's v0 endpoints (whoami, manual Claude and device Codex logins); axios skips
+   * baseURL for absolute URLs, so auth and error handling stay the same.
+   */
+  hubV0Url(path: string): string {
+    return `${this.apiBase.replace(/\/v8\/management$/, '')}/v0/management${path}`;
   }
 
   /** Guards read/modify/write operations across connection changes, including ABA switches. */
@@ -210,6 +220,11 @@ class ApiClient {
         this.canEmit(error.config ?? error.response.config)
       ) {
         window.dispatchEvent(new Event('unauthorized'));
+      }
+      // A member gateway answers forbidden actions with 403 {"error": "..."}; remember the text
+      // so pages and toasts can show it as a calm notice.
+      if (this.emitEvents() && error.response?.status === 403 && isMemberSession()) {
+        useAccessStore.getState().noteForbidden(parsedError.message);
       }
 
       return apiError;

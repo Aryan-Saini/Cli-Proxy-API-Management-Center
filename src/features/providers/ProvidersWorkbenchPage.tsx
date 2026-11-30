@@ -1,4 +1,6 @@
 import { useCallback, useId, useMemo, useRef, useState } from 'react';
+import { MemberForbiddenState } from '@/components/common/MemberForbidden';
+import { isForbiddenText } from '@/stores/useAccessStore';
 import { useTranslation } from 'react-i18next';
 import { usePageTransitionLayer } from '@/components/common/PageTransitionLayer';
 import { useHeaderRefresh } from '@/hooks/useHeaderRefresh';
@@ -373,7 +375,9 @@ export function ProvidersWorkbenchPage({ fixedBrand }: ProvidersWorkbenchPagePro
     finishSave();
   }, [finishSave, showNotification, t]);
 
-  const errorBanner = workbench.errorMessage ? (
+  const errorBanner = isForbiddenText(workbench.errorMessage) ? (
+    <MemberForbiddenState message={workbench.errorMessage ?? undefined} />
+  ) : workbench.errorMessage ? (
     <div className={styles.errorBanner} role="alert">
       {workbench.errorMessage}
     </div>

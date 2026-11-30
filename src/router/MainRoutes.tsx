@@ -13,9 +13,10 @@ import { PLUGINS_STORE_PATH } from '@/features/plugins/pluginsView';
 import { ConfigPage } from '@/features/config/ConfigPage';
 import { LogsPage } from '@/features/logs/LogsPage';
 import { SystemPage } from '@/pages/SystemPage';
-import { useAuthStore } from '@/stores';
+import { MemberConfigPage } from '@/features/config/MemberConfigPage';
+import { useAuthStore, useIsMember } from '@/stores';
 
-const createMainRoutes = (supportsPlugin: boolean) => [
+const createMainRoutes = (supportsPlugin: boolean, member: boolean) => [
   { path: '/', element: <DashboardPage /> },
   { path: '/dashboard', element: <DashboardPage /> },
   { path: '/settings', element: <Navigate to="/config" replace /> },
@@ -43,13 +44,15 @@ const createMainRoutes = (supportsPlugin: boolean) => [
         { path: '/plugins/*', element: <Navigate to="/" replace /> },
         { path: '/plugin-store', element: <Navigate to="/" replace /> },
       ]),
-  { path: '/config', element: <ConfigPage /> },
-  { path: '/logs', element: <LogsPage /> },
+  // my-changes: members get the routing-only settings view and no logs viewer.
+  { path: '/config', element: member ? <MemberConfigPage /> : <ConfigPage /> },
+  { path: '/logs', element: member ? <Navigate to="/" replace /> : <LogsPage /> },
   { path: '/system', element: <SystemPage /> },
   { path: '*', element: <Navigate to="/" replace /> },
 ];
 
 export function MainRoutes({ location }: { location?: Location }) {
   const supportsPlugin = useAuthStore((state) => state.supportsPlugin);
-  return useRoutes(createMainRoutes(supportsPlugin), location);
+  const member = useIsMember();
+  return useRoutes(createMainRoutes(supportsPlugin, member), location);
 }
