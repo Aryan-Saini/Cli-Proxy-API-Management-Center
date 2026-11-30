@@ -1,7 +1,7 @@
 /**
- * Hub gateway endpoints (my-changes). The member gateway in front of CLIProxyAPI adds a few v0
- * routes the dashboard's v8 client does not have: `whoami`, a manual (paste the code) Claude
- * login and a device-code Codex login. They live under `<base>/v0/management`.
+ * Hub endpoints (my-changes) the dashboard's v8 client does not have, under
+ * `<base>/v0/management`: `whoami` (member gateway only), a manual (paste the code) Claude login
+ * and a device-code Codex login (Aryan's hub patch, also served through the member gateway).
  */
 
 import axios from 'axios';
