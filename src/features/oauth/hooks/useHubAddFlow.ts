@@ -1,5 +1,5 @@
 /**
- * my-changes: the smooth Claude and Codex add flow for member sessions on the hub gateway.
+ * my-changes: the smooth Claude and Codex add flow (admin and member sessions).
  *
  * Claude: `anthropic-auth-url?manual=1` opens Anthropic's login in a tab that was opened
  * synchronously in the click (so it is never popup-blocked), the person pastes the
