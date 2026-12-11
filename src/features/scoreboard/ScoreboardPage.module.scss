@@ -272,7 +272,7 @@
 .person {
   display: inline-flex;
   align-items: center;
-  font-family: var(--font-sans, inherit);
+  font-family: $font-family;
   font-size: 14px;
   font-weight: 600;
   color: var(--text-primary);
@@ -360,7 +360,7 @@
 .user {
   display: inline-flex;
   align-items: center;
-  font-family: var(--font-sans, inherit);
+  font-family: $font-family;
   color: var(--text-secondary);
 
   .dot {
