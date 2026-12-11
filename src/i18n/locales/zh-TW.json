@@ -120,7 +120,8 @@
     "plugins": "插件",
     "config_management": "設定面板",
     "logs": "記錄",
-    "system_info": "系統資訊"
+    "system_info": "系統資訊",
+    "scoreboard": "排行榜"
   },
   "nav_groups": {
     "operate": "運行",
@@ -140,7 +141,8 @@
     "plugins": "安裝、更新與設定",
     "logs": "請求追蹤與排查",
     "config_management": "閘道基礎設定",
-    "system_info": "運行與診斷資訊"
+    "system_info": "運行與診斷資訊",
+    "scoreboard": "誰用了多少"
   },
   "dashboard": {
     "hero_verdict_good": "運行平穩",
@@ -203,7 +205,8 @@
     "cta_title": "常用入口",
     "window_m": "{{minutes}} 分鐘",
     "window_h": "{{hours}} 小時",
-    "window_hm": "{{hours}} 小時 {{minutes}} 分"
+    "window_hm": "{{hours}} 小時 {{minutes}} 分",
+    "cta_open_scoreboard": "開啟排行榜"
   },
   "basic_settings": {
     "debug_enable": "啟用除錯模式",
@@ -2674,5 +2677,40 @@
     "failed": "The login did not finish.",
     "retry": "Try again",
     "unsafe_link": "The hub sent a login link that is not https, so it was not opened."
+  },
+  "scoreboard": {
+    "title": "排行榜",
+    "updated": "更新於 {{time}} · 依中心時區計日",
+    "metric_label": "指標",
+    "window_label": "時間範圍",
+    "metric_requests": "請求",
+    "metric_tokens": "Token",
+    "metric_output": "輸出",
+    "window_days_one": "{{count}} 天",
+    "window_days_other": "{{count}} 天",
+    "window_all": "全部",
+    "share_chart_label": "每人每日佔團隊{{metric}}的比例",
+    "share_caption": "每日佔團隊{{metric}}的比例。Token 含快取輸入。",
+    "leaderboard_eyebrow": "排行",
+    "leaderboard_title": "{{name}} 領先",
+    "col_person": "成員",
+    "col_share": "佔比",
+    "col_top_model": "常用模型",
+    "col_failed": "失敗",
+    "col_trend": "趨勢",
+    "col_model": "模型",
+    "col_used_by": "使用者",
+    "team": "團隊",
+    "trend_label": "{{name}}：每日{{metric}}",
+    "daily_eyebrow": "每日",
+    "daily_title": "團隊每日{{metric}}",
+    "daily_chart_label": "每日{{metric}}，依成員堆疊",
+    "models_eyebrow": "模型",
+    "models_title": "大家在用什麼",
+    "other_models": "其他",
+    "missing": "此中心尚無排行榜資料，將於下次更新後出現。",
+    "load_failed": "無法載入排行榜，請重新整理。",
+    "bad_data": "排行榜資料格式異常。",
+    "empty": "此時間範圍內沒有使用紀錄。"
   }
 }

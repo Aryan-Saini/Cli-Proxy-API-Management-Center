@@ -120,7 +120,8 @@
     "plugins": "Plugin",
     "config_management": "Bảng cấu hình",
     "logs": "Trình xem Log",
-    "system_info": "Thông tin Trung tâm Quản lý"
+    "system_info": "Thông tin Trung tâm Quản lý",
+    "scoreboard": "Bảng xếp hạng"
   },
   "nav_groups": {
     "operate": "Vận hành",
@@ -140,7 +141,8 @@
     "plugins": "Cài đặt, cập nhật & cấu hình",
     "logs": "Truy vết yêu cầu",
     "config_management": "Cấu hình gateway",
-    "system_info": "Runtime & chẩn đoán"
+    "system_info": "Runtime & chẩn đoán",
+    "scoreboard": "Ai dùng bao nhiêu"
   },
   "dashboard": {
     "hero_verdict_good": "Mọi hệ thống ổn định",
@@ -203,7 +205,8 @@
     "cta_title": "Nên đi đâu từ đây",
     "window_m": "{{minutes}}p",
     "window_h": "{{hours}}g",
-    "window_hm": "{{hours}}g {{minutes}}p"
+    "window_hm": "{{hours}}g {{minutes}}p",
+    "cta_open_scoreboard": "Mở bảng xếp hạng"
   },
   "basic_settings": {
     "debug_enable": "Bật chế độ Debug",
@@ -2683,5 +2686,39 @@
     "failed": "The login did not finish.",
     "retry": "Try again",
     "unsafe_link": "The hub sent a login link that is not https, so it was not opened."
+  },
+  "scoreboard": {
+    "title": "Bảng xếp hạng",
+    "updated": "Cập nhật {{time}} · ngày theo múi giờ của hub",
+    "metric_label": "Chỉ số",
+    "window_label": "Khoảng thời gian",
+    "metric_requests": "Yêu cầu",
+    "metric_tokens": "Token",
+    "metric_output": "Đầu ra",
+    "window_days_other": "{{count}} ngày",
+    "window_all": "Tất cả",
+    "share_chart_label": "Tỷ lệ {{metric}} hằng ngày của mỗi người trong nhóm",
+    "share_caption": "Tỷ lệ {{metric}} hằng ngày của nhóm. Token gồm cả đầu vào đã cache.",
+    "leaderboard_eyebrow": "Xếp hạng",
+    "leaderboard_title": "{{name}} dẫn đầu",
+    "col_person": "Người",
+    "col_share": "Tỷ lệ",
+    "col_top_model": "Mô hình chính",
+    "col_failed": "Lỗi",
+    "col_trend": "Xu hướng",
+    "col_model": "Mô hình",
+    "col_used_by": "Người dùng",
+    "team": "Nhóm",
+    "trend_label": "{{name}}: {{metric}} mỗi ngày",
+    "daily_eyebrow": "Mỗi ngày",
+    "daily_title": "{{metric}} của nhóm theo ngày",
+    "daily_chart_label": "{{metric}} mỗi ngày, xếp chồng theo người",
+    "models_eyebrow": "Mô hình",
+    "models_title": "Mọi người dùng gì",
+    "other_models": "khác",
+    "missing": "Hub này chưa có dữ liệu bảng xếp hạng. Dữ liệu sẽ có sau lần cập nhật tới.",
+    "load_failed": "Không tải được bảng xếp hạng. Hãy làm mới.",
+    "bad_data": "Dữ liệu bảng xếp hạng có định dạng lạ.",
+    "empty": "Không có sử dụng trong khoảng này."
   }
 }

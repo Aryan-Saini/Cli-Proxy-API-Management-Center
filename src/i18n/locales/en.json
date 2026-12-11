@@ -120,7 +120,8 @@
     "plugins": "Plugins",
     "config_management": "Config Panel",
     "logs": "Logs Viewer",
-    "system_info": "Management Center Info"
+    "system_info": "Management Center Info",
+    "scoreboard": "Scoreboard"
   },
   "nav_groups": {
     "operate": "Operate",
@@ -140,7 +141,8 @@
     "plugins": "Install, update & configure",
     "logs": "Request tracing",
     "config_management": "Gateway configuration",
-    "system_info": "Runtime & diagnostics"
+    "system_info": "Runtime & diagnostics",
+    "scoreboard": "Who uses how much"
   },
   "dashboard": {
     "hero_verdict_good": "All systems steady",
@@ -203,7 +205,8 @@
     "cta_title": "Where to go from here",
     "window_m": "{{minutes}}m",
     "window_h": "{{hours}}h",
-    "window_hm": "{{hours}}h {{minutes}}m"
+    "window_hm": "{{hours}}h {{minutes}}m",
+    "cta_open_scoreboard": "Open scoreboard"
   },
   "basic_settings": {
     "debug_enable": "Enable Debug Mode",
@@ -2683,5 +2686,40 @@
     "failed": "The login did not finish.",
     "retry": "Try again",
     "unsafe_link": "The hub sent a login link that is not https, so it was not opened."
+  },
+  "scoreboard": {
+    "title": "Scoreboard",
+    "updated": "Updated {{time}} · days in the hub's time zone",
+    "metric_label": "Metric",
+    "window_label": "Time range",
+    "metric_requests": "Requests",
+    "metric_tokens": "Tokens",
+    "metric_output": "Output",
+    "window_days_one": "{{count}} day",
+    "window_days_other": "{{count}} days",
+    "window_all": "All",
+    "share_chart_label": "Daily share of the team's {{metric}} per person",
+    "share_caption": "Daily share of the team's {{metric}}. Tokens include cached input.",
+    "leaderboard_eyebrow": "Leaderboard",
+    "leaderboard_title": "{{name}} leads",
+    "col_person": "Person",
+    "col_share": "Share",
+    "col_top_model": "Top model",
+    "col_failed": "Failed",
+    "col_trend": "Trend",
+    "col_model": "Model",
+    "col_used_by": "Used by",
+    "team": "Team",
+    "trend_label": "{{name}}: {{metric}} per day",
+    "daily_eyebrow": "Per day",
+    "daily_title": "Team {{metric}} by day",
+    "daily_chart_label": "{{metric}} per day, stacked by person",
+    "models_eyebrow": "Models",
+    "models_title": "What everyone runs",
+    "other_models": "other",
+    "missing": "This hub has no scoreboard data yet. It appears after the next hub update.",
+    "load_failed": "Couldn't load the scoreboard. Try refreshing.",
+    "bad_data": "The scoreboard data has an unexpected shape.",
+    "empty": "No usage in this time range."
   }
 }

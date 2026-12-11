@@ -1,0 +1,369 @@
+// Person colors: the validated categorical order (blue, orange, aqua, yellow), stepped per theme.
+// Color follows the person's label order, never the rank. Model mix uses neutral shades only.
+.page {
+  --sb-p0: #257de0;
+  --sb-p1: #f47230;
+  --sb-p2: #00b894;
+  --sb-p3: #f2a600;
+  --sb-m0: #2b2b30;
+  --sb-m1: #6a6970;
+  --sb-m2: #a09ea4;
+  --sb-m3: #cfcdc6;
+  --sb-m4: #e6e3dc;
+  --sb-mix-ink-a: #ffffff;
+  --sb-mix-ink-b: #16161a;
+  --sb-surface: var(--bg-primary);
+
+  max-width: 1120px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
+  padding-bottom: 48px;
+}
+
+:global([data-theme='dark']) .page {
+  --sb-p0: #338ced;
+  --sb-p1: #e76624;
+  --sb-p2: #00a888;
+  --sb-p3: #d28e05;
+  --sb-m0: #eeeef2;
+  --sb-m1: #9c9c9c;
+  --sb-m2: #5e5e5e;
+  --sb-m3: #3a3a3a;
+  --sb-m4: #2a2a2a;
+  --sb-mix-ink-a: #0b0b0b;
+  --sb-mix-ink-b: #eeeef2;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 32px;
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(26px, 3.2vw, 30px);
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.meta {
+  margin: 6px 0 0;
+  font-family: $font-mono;
+  font-size: 12px;
+  color: var(--text-tertiary);
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.divider {
+  width: 1px;
+  height: 18px;
+  background: var(--border-color);
+}
+
+.tabs {
+  display: flex;
+  gap: 16px;
+}
+
+.tab {
+  padding: 4px 0;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  background: none;
+  font: inherit;
+  font-size: 13px;
+  color: var(--text-tertiary);
+  cursor: pointer;
+  transition: color var(--dur-hover) var(--ease-out-strong);
+
+  &:hover {
+    color: var(--text-primary);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+  }
+}
+
+.tabActive {
+  color: var(--text-primary);
+  font-weight: 600;
+  border-bottom-color: var(--text-primary);
+}
+
+.center {
+  display: flex;
+  justify-content: center;
+  padding: 64px 0;
+}
+
+.note {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sectionHead {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: $font-mono;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+
+  &::before {
+    content: '▍';
+    color: var(--viz-success);
+    font-size: 12px;
+    line-height: 1;
+  }
+}
+
+.sectionTitle {
+  margin: 0;
+  font-size: clamp(20px, 2.2vw, 24px);
+  line-height: 1.2;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+// ---------- Team share heads ----------
+
+.shareHeads {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 16px;
+}
+
+.shareHead {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.shareName {
+  display: inline-flex;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.shareValue {
+  font-size: clamp(30px, 4vw, 40px);
+  line-height: 1.05;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.shareSub {
+  font-family: $font-mono;
+  font-size: 12px;
+  color: var(--text-tertiary);
+}
+
+.caption {
+  margin: 0;
+  font-size: 12px;
+  color: var(--text-tertiary);
+}
+
+.dot {
+  display: inline-block;
+  flex: none;
+  width: 9px;
+  height: 9px;
+  margin-right: 8px;
+  border-radius: 50%;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 12px;
+  color: var(--text-secondary);
+
+  span {
+    display: inline-flex;
+    align-items: center;
+  }
+}
+
+// ---------- Tables ----------
+
+.tableWrap {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+
+  th {
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border-color);
+    font-family: $font-mono;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-tertiary);
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  td {
+    padding: 11px 10px;
+    border-bottom: 1px solid color-mix(in srgb, var(--border-color) 60%, transparent);
+    font-family: $font-mono;
+    color: var(--text-secondary);
+    text-align: right;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  tfoot td {
+    border-bottom: 0;
+    border-top: 1px solid var(--border-color);
+    color: var(--text-primary);
+  }
+
+  .left {
+    text-align: left;
+  }
+}
+
+.rank {
+  width: 28px;
+  color: var(--text-quaternary) !important;
+}
+
+.person {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-sans, inherit);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.strong {
+  color: var(--text-primary) !important;
+  font-weight: 600;
+}
+
+.muted {
+  color: var(--text-tertiary);
+}
+
+.shareCell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 130px;
+}
+
+.shareBar {
+  display: block;
+  max-width: 80px;
+  min-width: 2px;
+  flex: none;
+  height: 6px;
+  border-radius: 3px;
+}
+
+.shareBarNeutral {
+  background: var(--text-tertiary);
+}
+
+.spark {
+  display: block;
+  width: 110px;
+  height: 26px;
+}
+
+// ---------- Model mix ----------
+
+.mixList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mixRow {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+}
+
+.mixBar {
+  display: flex;
+  gap: 2px;
+  height: 22px;
+}
+
+.mixPart {
+  flex-basis: 0;
+  min-width: 3px;
+  padding: 0 7px;
+  overflow: hidden;
+  border-radius: 3px;
+  font-family: $font-mono;
+  font-size: 11px;
+  line-height: 22px;
+  white-space: nowrap;
+  color: var(--sb-mix-ink-a);
+
+  &[data-dark] {
+    color: var(--sb-mix-ink-b);
+  }
+}
+
+.users {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.user {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-sans, inherit);
+  color: var(--text-secondary);
+
+  .dot {
+    margin-right: 5px;
+  }
+}

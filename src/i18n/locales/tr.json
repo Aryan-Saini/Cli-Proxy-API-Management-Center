@@ -120,7 +120,8 @@
     "plugins": "Eklentiler",
     "config_management": "Yapılandırma Paneli",
     "logs": "Günlük Görüntüleyici",
-    "system_info": "Yönetim Merkezi Bilgisi"
+    "system_info": "Yönetim Merkezi Bilgisi",
+    "scoreboard": "Skor tablosu"
   },
   "nav_groups": {
     "operate": "İşlet",
@@ -140,7 +141,8 @@
     "plugins": "Kurulum, güncelleme ve yapılandırma",
     "logs": "İstek İzleme",
     "config_management": "Ağ Geçidi Yapılandırması",
-    "system_info": "Çalışma Zamanı ve Tanılama"
+    "system_info": "Çalışma Zamanı ve Tanılama",
+    "scoreboard": "Kim ne kadar kullanıyor"
   },
   "dashboard": {
     "hero_verdict_good": "Tüm Sistemler Dengede",
@@ -203,7 +205,8 @@
     "cta_title": "Buradan Nereye",
     "window_m": "{{minutes}} dk",
     "window_h": "{{hours}} sa",
-    "window_hm": "{{hours}} sa {{minutes}} dk"
+    "window_hm": "{{hours}} sa {{minutes}} dk",
+    "cta_open_scoreboard": "Skor tablosunu aç"
   },
   "basic_settings": {
     "debug_enable": "Hata Ayıklama Modunu Etkinleştir",
@@ -2683,5 +2686,40 @@
     "failed": "The login did not finish.",
     "retry": "Try again",
     "unsafe_link": "The hub sent a login link that is not https, so it was not opened."
+  },
+  "scoreboard": {
+    "title": "Skor tablosu",
+    "updated": "{{time}} güncellendi · günler hub saat dilimine göre",
+    "metric_label": "Ölçüt",
+    "window_label": "Zaman aralığı",
+    "metric_requests": "İstekler",
+    "metric_tokens": "Token",
+    "metric_output": "Çıktı",
+    "window_days_one": "{{count}} gün",
+    "window_days_other": "{{count}} gün",
+    "window_all": "Tümü",
+    "share_chart_label": "Kişi başına ekibin günlük {{metric}} payı",
+    "share_caption": "Ekibin günlük {{metric}} payı. Tokenlara önbellekli girdi dahildir.",
+    "leaderboard_eyebrow": "Sıralama",
+    "leaderboard_title": "{{name}} önde",
+    "col_person": "Kişi",
+    "col_share": "Pay",
+    "col_top_model": "Başlıca model",
+    "col_failed": "Hata",
+    "col_trend": "Eğilim",
+    "col_model": "Model",
+    "col_used_by": "Kullananlar",
+    "team": "Ekip",
+    "trend_label": "{{name}}: günlük {{metric}}",
+    "daily_eyebrow": "Günlük",
+    "daily_title": "Ekibin günlük {{metric}}",
+    "daily_chart_label": "Günlük {{metric}}, kişiye göre yığılmış",
+    "models_eyebrow": "Modeller",
+    "models_title": "Herkes ne kullanıyor",
+    "other_models": "diğer",
+    "missing": "Bu hub'da henüz skor tablosu verisi yok. Bir sonraki güncellemeden sonra görünecek.",
+    "load_failed": "Skor tablosu yüklenemedi. Sayfayı yenileyin.",
+    "bad_data": "Skor tablosu verisi beklenmedik biçimde.",
+    "empty": "Bu aralıkta kullanım yok."
   }
 }

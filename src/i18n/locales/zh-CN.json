@@ -120,7 +120,8 @@
     "plugins": "插件",
     "config_management": "配置面板",
     "logs": "日志",
-    "system_info": "系统信息"
+    "system_info": "系统信息",
+    "scoreboard": "排行榜"
   },
   "nav_groups": {
     "operate": "运行",
@@ -140,7 +141,8 @@
     "plugins": "安装、更新与配置",
     "logs": "请求追踪与排查",
     "config_management": "网关基础配置",
-    "system_info": "运行与诊断信息"
+    "system_info": "运行与诊断信息",
+    "scoreboard": "谁用了多少"
   },
   "dashboard": {
     "hero_verdict_good": "运行平稳",
@@ -203,7 +205,8 @@
     "cta_title": "常用入口",
     "window_m": "{{minutes}} 分钟",
     "window_h": "{{hours}} 小时",
-    "window_hm": "{{hours}} 小时 {{minutes}} 分"
+    "window_hm": "{{hours}} 小时 {{minutes}} 分",
+    "cta_open_scoreboard": "打开排行榜"
   },
   "basic_settings": {
     "debug_enable": "启用调试模式",
@@ -2674,5 +2677,40 @@
     "failed": "The login did not finish.",
     "retry": "Try again",
     "unsafe_link": "The hub sent a login link that is not https, so it was not opened."
+  },
+  "scoreboard": {
+    "title": "排行榜",
+    "updated": "更新于 {{time}} · 按中心时区计日",
+    "metric_label": "指标",
+    "window_label": "时间范围",
+    "metric_requests": "请求",
+    "metric_tokens": "Token",
+    "metric_output": "输出",
+    "window_days_one": "{{count}} 天",
+    "window_days_other": "{{count}} 天",
+    "window_all": "全部",
+    "share_chart_label": "每人每日占团队{{metric}}的比例",
+    "share_caption": "每日占团队{{metric}}的比例。Token 含缓存输入。",
+    "leaderboard_eyebrow": "排行",
+    "leaderboard_title": "{{name}} 领先",
+    "col_person": "成员",
+    "col_share": "占比",
+    "col_top_model": "常用模型",
+    "col_failed": "失败",
+    "col_trend": "趋势",
+    "col_model": "模型",
+    "col_used_by": "使用者",
+    "team": "团队",
+    "trend_label": "{{name}}：每日{{metric}}",
+    "daily_eyebrow": "每日",
+    "daily_title": "团队每日{{metric}}",
+    "daily_chart_label": "每日{{metric}}，按成员堆叠",
+    "models_eyebrow": "模型",
+    "models_title": "大家在用什么",
+    "other_models": "其他",
+    "missing": "此中心暂无排行榜数据，将在下次更新后出现。",
+    "load_failed": "无法加载排行榜，请刷新重试。",
+    "bad_data": "排行榜数据格式异常。",
+    "empty": "该时间范围内没有使用记录。"
   }
 }

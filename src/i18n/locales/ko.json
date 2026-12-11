@@ -120,7 +120,8 @@
     "plugins": "플러그인",
     "config_management": "설정 패널",
     "logs": "로그 뷰어",
-    "system_info": "관리 센터 정보"
+    "system_info": "관리 센터 정보",
+    "scoreboard": "스코어보드"
   },
   "nav_groups": {
     "operate": "운영",
@@ -140,7 +141,8 @@
     "plugins": "설치, 업데이트 및 설정",
     "logs": "요청 추적",
     "config_management": "게이트웨이 설정",
-    "system_info": "런타임 및 진단"
+    "system_info": "런타임 및 진단",
+    "scoreboard": "누가 얼마나 쓰는지"
   },
   "dashboard": {
     "hero_verdict_good": "모든 시스템 정상",
@@ -203,7 +205,8 @@
     "cta_title": "다음 작업 안내",
     "window_m": "{{minutes}}분",
     "window_h": "{{hours}}시간",
-    "window_hm": "{{hours}}시간 {{minutes}}분"
+    "window_hm": "{{hours}}시간 {{minutes}}분",
+    "cta_open_scoreboard": "스코어보드 열기"
   },
   "basic_settings": {
     "debug_enable": "디버그 모드 활성화",
@@ -2683,5 +2686,39 @@
     "failed": "The login did not finish.",
     "retry": "Try again",
     "unsafe_link": "The hub sent a login link that is not https, so it was not opened."
+  },
+  "scoreboard": {
+    "title": "스코어보드",
+    "updated": "{{time}} 업데이트 · 허브 시간대 기준 날짜",
+    "metric_label": "지표",
+    "window_label": "기간",
+    "metric_requests": "요청",
+    "metric_tokens": "토큰",
+    "metric_output": "출력",
+    "window_days_other": "{{count}}일",
+    "window_all": "전체",
+    "share_chart_label": "팀 {{metric}} 중 사람별 일일 비중",
+    "share_caption": "팀 {{metric}} 중 일일 비중. 토큰에는 캐시 입력이 포함됩니다.",
+    "leaderboard_eyebrow": "순위",
+    "leaderboard_title": "{{name}} 선두",
+    "col_person": "사람",
+    "col_share": "비중",
+    "col_top_model": "주 모델",
+    "col_failed": "실패",
+    "col_trend": "추세",
+    "col_model": "모델",
+    "col_used_by": "사용자",
+    "team": "팀",
+    "trend_label": "{{name}}: 일별 {{metric}}",
+    "daily_eyebrow": "일별",
+    "daily_title": "팀 일별 {{metric}}",
+    "daily_chart_label": "일별 {{metric}}, 사람별 누적",
+    "models_eyebrow": "모델",
+    "models_title": "모두가 쓰는 모델",
+    "other_models": "기타",
+    "missing": "이 허브에는 아직 스코어보드 데이터가 없습니다. 다음 업데이트 후 표시됩니다.",
+    "load_failed": "스코어보드를 불러오지 못했습니다. 새로고침하세요.",
+    "bad_data": "스코어보드 데이터 형식이 올바르지 않습니다.",
+    "empty": "이 기간에는 사용 기록이 없습니다."
   }
 }

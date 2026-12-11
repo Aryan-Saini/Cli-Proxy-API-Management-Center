@@ -120,7 +120,8 @@
     "plugins": "Плагины",
     "config_management": "Панель конфигурации",
     "logs": "Просмотр логов",
-    "system_info": "Информация системы"
+    "system_info": "Информация системы",
+    "scoreboard": "Рейтинг"
   },
   "nav_groups": {
     "operate": "Работа",
@@ -140,7 +141,8 @@
     "plugins": "Установка, обновление и настройка",
     "logs": "Трассировка запросов",
     "config_management": "Базовая конфигурация шлюза",
-    "system_info": "Состояние и диагностика"
+    "system_info": "Состояние и диагностика",
+    "scoreboard": "Кто сколько использует"
   },
   "dashboard": {
     "hero_verdict_good": "Всё стабильно",
@@ -203,7 +205,8 @@
     "cta_title": "Куда двигаться дальше",
     "window_m": "{{minutes}} мин",
     "window_h": "{{hours}} ч",
-    "window_hm": "{{hours}} ч {{minutes}} мин"
+    "window_hm": "{{hours}} ч {{minutes}} мин",
+    "cta_open_scoreboard": "Открыть рейтинг"
   },
   "basic_settings": {
     "debug_enable": "Включить режим отладки",
@@ -2701,5 +2704,42 @@
     "failed": "The login did not finish.",
     "retry": "Try again",
     "unsafe_link": "The hub sent a login link that is not https, so it was not opened."
+  },
+  "scoreboard": {
+    "title": "Рейтинг",
+    "updated": "Обновлено {{time}} · дни по часовому поясу хаба",
+    "metric_label": "Метрика",
+    "window_label": "Период",
+    "metric_requests": "Запросы",
+    "metric_tokens": "Токены",
+    "metric_output": "Вывод",
+    "window_days_one": "{{count}} день",
+    "window_days_few": "{{count}} дня",
+    "window_days_many": "{{count}} дней",
+    "window_days_other": "{{count}} дня",
+    "window_all": "Всё",
+    "share_chart_label": "Дневная доля каждого в метрике «{{metric}}» команды",
+    "share_caption": "Дневная доля в метрике «{{metric}}» команды. Токены включают кэш.",
+    "leaderboard_eyebrow": "Лидеры",
+    "leaderboard_title": "Лидирует {{name}}",
+    "col_person": "Участник",
+    "col_share": "Доля",
+    "col_top_model": "Главная модель",
+    "col_failed": "Ошибки",
+    "col_trend": "Тренд",
+    "col_model": "Модель",
+    "col_used_by": "Кто использует",
+    "team": "Команда",
+    "trend_label": "{{name}}: {{metric}} по дням",
+    "daily_eyebrow": "По дням",
+    "daily_title": "{{metric}} команды по дням",
+    "daily_chart_label": "{{metric}} по дням, по участникам",
+    "models_eyebrow": "Модели",
+    "models_title": "Кто чем пользуется",
+    "other_models": "прочие",
+    "missing": "У этого хаба пока нет данных рейтинга. Они появятся после следующего обновления.",
+    "load_failed": "Не удалось загрузить рейтинг. Обновите страницу.",
+    "bad_data": "Неожиданный формат данных рейтинга.",
+    "empty": "За этот период нет использования."
   }
 }
