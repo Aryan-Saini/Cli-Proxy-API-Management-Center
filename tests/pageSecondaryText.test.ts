@@ -40,16 +40,15 @@ describe('dashboard', () => {
     await i18n.changeLanguage('en');
     const html = renderPage(DashboardPage);
     expect(infoTipNames(html)).toEqual([
-      `More information about ${i18n.t('dashboard.stat_provider_keys')}`,
       `More information about ${i18n.t('dashboard.stat_models')}`,
     ]);
-    expect(html).toContain(`hidden="">${i18n.t('dashboard.stat_provider_keys_hint')}</span>`);
     expect(html).toContain(`hidden="">${i18n.t('dashboard.stat_models_hint')}</span>`);
 
     // Disconnected (no meters): every tile ends at its number, with no caption line under it.
     const stats = stripSvg(sectionFrom(html, `aria-label="${i18n.t('dashboard.stats_aria')}"`));
     const tiles = stats.match(/<article\b[\s\S]*?<\/article>/g) ?? [];
-    expect(tiles).toHaveLength(4);
+    // my-changes: no provider keys tile (the hub has none, only OAuth accounts).
+    expect(tiles).toHaveLength(3);
     for (const tile of tiles) expect(tile).toMatch(/<\/strong><\/article>$/);
   });
 

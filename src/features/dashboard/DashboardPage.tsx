@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
-  IconBot,
+  IconSidebarScoreboard,
   IconFileText,
   IconSidebarConfig,
   IconSidebarLogs,
@@ -137,14 +137,6 @@ export function DashboardPage() {
       tone: undefined,
     },
     {
-      key: 'providerKeys',
-      label: t('dashboard.stat_provider_keys'),
-      value: counts.providerKeys === null ? DASH : counts.providerKeys.toLocaleString(),
-      info: t('dashboard.stat_provider_keys_hint'),
-      meter: null,
-      tone: undefined,
-    },
-    {
       key: 'models',
       label: t('dashboard.stat_models'),
       value: counts.models === null ? DASH : counts.models.toLocaleString(),
@@ -181,9 +173,9 @@ export function DashboardPage() {
 
   const ctaCards = [
     {
-      to: '/ai-providers',
-      icon: <IconBot size={20} />,
-      title: t('nav.ai_providers'),
+      to: '/scoreboard',
+      icon: <IconSidebarScoreboard size={20} />,
+      title: t('nav.scoreboard'),
     },
     {
       to: '/auth-files',
@@ -240,8 +232,8 @@ export function DashboardPage() {
             {heroMetaLine}
           </p>
           <div className={styles.heroActions} data-reveal>
-            <Link to="/ai-providers" className={styles.primaryAction}>
-              {t('dashboard.cta_manage_providers')}
+            <Link to="/scoreboard" className={styles.primaryAction}>
+              {t('dashboard.cta_open_scoreboard')}
             </Link>
             {!isMember && (
               <Link to="/logs" className={styles.ghostAction}>

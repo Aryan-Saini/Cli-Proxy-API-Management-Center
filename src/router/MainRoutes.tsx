@@ -1,7 +1,6 @@
 import { memo, useMemo } from 'react';
 import { Navigate, useRoutes, type Location } from 'react-router-dom';
 import { DashboardPage } from '@/features/dashboard/DashboardPage';
-import { ProvidersWorkbenchPage } from '@/features/providers/ProvidersWorkbenchPage';
 import { AuthFilesPage } from '@/features/authFiles/AuthFilesPage';
 import { AuthFilesOAuthExcludedEditPage } from '@/pages/AuthFilesOAuthExcludedEditPage';
 import { AuthFilesOAuthModelAliasEditPage } from '@/pages/AuthFilesOAuthModelAliasEditPage';
@@ -15,6 +14,7 @@ import { ConfigPage } from '@/features/config/ConfigPage';
 import { LogsPage } from '@/features/logs/LogsPage';
 import { SystemPage } from '@/pages/SystemPage';
 import { MemberConfigPage } from '@/features/config/MemberConfigPage';
+import { ScoreboardPage } from '@/features/scoreboard/ScoreboardPage';
 import { useAuthStore, useIsMember } from '@/stores';
 
 const createMainRoutes = (supportsPlugin: boolean, member: boolean) => [
@@ -22,10 +22,11 @@ const createMainRoutes = (supportsPlugin: boolean, member: boolean) => [
   { path: '/dashboard', element: <DashboardPage /> },
   { path: '/settings', element: <Navigate to="/config" replace /> },
   { path: '/api-keys', element: <Navigate to="/config" replace /> },
-  { path: '/quick-start', element: <ProvidersWorkbenchPage fixedBrand="apikeyFun" /> },
-  { path: '/quick-start/*', element: <Navigate to="/quick-start" replace /> },
-  { path: '/ai-providers', element: <ProvidersWorkbenchPage /> },
-  { path: '/ai-providers/*', element: <Navigate to="/ai-providers" replace /> },
+  // my-changes: the hub runs on OAuth accounts only; Quick Start (APIKEY.FUN) and the API-key
+  // provider workbench are hidden and their old links go home.
+  { path: '/quick-start/*', element: <Navigate to="/" replace /> },
+  { path: '/ai-providers/*', element: <Navigate to="/" replace /> },
+  { path: '/scoreboard', element: <ScoreboardPage /> },
   { path: '/auth-files', element: <AuthFilesPage /> },
   { path: '/auth-files/oauth-excluded', element: <AuthFilesOAuthExcludedEditPage /> },
   { path: '/auth-files/oauth-model-alias', element: <AuthFilesOAuthModelAliasEditPage /> },
