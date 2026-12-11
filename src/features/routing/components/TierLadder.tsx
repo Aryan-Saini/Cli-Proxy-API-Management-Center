@@ -165,6 +165,28 @@ export function TierLadder({
           .filter(Boolean)
           .join(' ');
         const label = index === 0 ? t('routing.tier_primary') : t('routing.tier_backup', { index });
+        const isReserved = (member: RoutingMember) =>
+          routeMembers.get(member.key)?.state === 'reserved';
+        const pool = tierMembers.filter((member) => !isReserved(member));
+        const reserved = tierMembers.filter(isReserved);
+        const renderCard = (member: RoutingMember) => (
+          <MemberCard
+            key={member.key}
+            member={member}
+            route={routeMembers.get(member.key)}
+            strategy={draft.settings.strategy}
+            weights={draft.weights[member.key] ?? []}
+            cooldownSeconds={activeCooldownSeconds(member, model, nowMs)}
+            theme={theme}
+            canMoveUp={!member.locked && canStepMember(tiers, member.key, 'up')}
+            canMoveDown={!member.locked && canStepMember(tiers, member.key, 'down')}
+            dragging={dragKey === member.key}
+            onDragStart={setDragKey}
+            onDragEnd={endDrag}
+            onStep={onStep}
+            onEditWeights={onEditWeights}
+          />
+        );
         return (
           <Fragment key={tier.id}>
             {renderGap(index)}
@@ -181,26 +203,16 @@ export function TierLadder({
                 </span>
                 <span className={styles.tierState}>{tierStateText(route?.state)}</span>
               </div>
-              <div className={styles.tierMembers}>
-                {tierMembers.map((member) => (
-                  <MemberCard
-                    key={member.key}
-                    member={member}
-                    route={routeMembers.get(member.key)}
-                    strategy={draft.settings.strategy}
-                    weights={draft.weights[member.key] ?? []}
-                    cooldownSeconds={activeCooldownSeconds(member, model, nowMs)}
-                    theme={theme}
-                    canMoveUp={!member.locked && canStepMember(tiers, member.key, 'up')}
-                    canMoveDown={!member.locked && canStepMember(tiers, member.key, 'down')}
-                    dragging={dragKey === member.key}
-                    onDragStart={setDragKey}
-                    onDragEnd={endDrag}
-                    onStep={onStep}
-                    onEditWeights={onEditWeights}
-                  />
-                ))}
-              </div>
+              {pool.length > 0 ? (
+                <div className={styles.tierMembers}>{pool.map(renderCard)}</div>
+              ) : null}
+              {reserved.length > 0 ? (
+                // Prefix-only members sit in the tier but outside its shared pool and split.
+                <div className={styles.tierReserved}>
+                  <span className={styles.tierReservedLabel}>{t('routing.reserved_group')}</span>
+                  <div className={styles.tierReservedMembers}>{reserved.map(renderCard)}</div>
+                </div>
+              ) : null}
             </li>
           </Fragment>
         );

@@ -368,6 +368,29 @@ export function memberServesModel(
   return known(requested);
 }
 
+/**
+ * The prefix a member is reserved for, or null when it also takes shared-pool traffic. With
+ * `force-model-prefix` on, a prefixed member answers only `<prefix>/<model>`; with it off, it
+ * still serves unprefixed requests. The credential list does not report a prefix, so for
+ * credentials it is read from the live catalog, where CPA has already applied it: a forced
+ * prefix leaves every id starting with the same `<prefix>/`. Null while that catalog is unknown.
+ */
+export function reservedPrefix(
+  member: RoutingMember,
+  catalog: RoutingModelCatalog,
+  forceModelPrefix: boolean
+): string | null {
+  if (!forceModelPrefix) return null;
+  if (member.prefix) return member.prefix;
+  if (member.modelSource.type !== 'credential') return null;
+  const models = catalog.credentials[member.modelSource.name];
+  const slash = models?.[0]?.indexOf('/') ?? -1;
+  if (!models || slash <= 0) return null;
+  const prefix = models[0].slice(0, slash);
+  const lead = `${prefix.toLowerCase()}/`;
+  return models.every((id) => id.toLowerCase().startsWith(lead)) ? prefix : null;
+}
+
 export function collectModelOptions(board: RoutingBoard, catalog: RoutingModelCatalog): string[] {
   const options = new Map<string, string>();
   const add = (id: string) => {
@@ -454,9 +477,16 @@ export function resolveRoute(
     const members: RouteMember[] = tier.memberKeys.flatMap((key) => {
       const member = byKey.get(key);
       if (!member) return [];
+      const reserved = reservedPrefix(member, catalog, board.forceModelPrefix);
       let state: RouteMemberState;
       if (member.disabled) {
         state = 'disabled';
+      } else if (
+        reserved &&
+        !model?.trim().toLowerCase().startsWith(`${reserved.toLowerCase()}/`)
+      ) {
+        // Unprefixed traffic (or no model picked: the shared pool) never reaches it.
+        state = 'reserved';
       } else {
         const models = model ? memberModels(member, catalog) : [];
         if (model && models === null) state = 'unknown';
@@ -472,13 +502,14 @@ export function resolveRoute(
           } else state = 'excluded';
         }
       }
-      return [{ key, state, share: null }];
+      return [{ key, state, share: null, reservedPrefix: reserved }];
     });
 
     const total = [...units.values()].reduce((sum, value) => sum + value, 0);
     const has = (state: RouteMemberState) => members.some((member) => member.state === state);
     const candidates = members.filter(
-      (member) => member.state !== 'ineligible' && member.state !== 'disabled'
+      (member) =>
+        member.state !== 'ineligible' && member.state !== 'disabled' && member.state !== 'reserved'
     );
     let state: RouteTierState;
     if (!hasActive && total > 0) {
