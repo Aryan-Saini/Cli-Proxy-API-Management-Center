@@ -143,6 +143,8 @@ export function MemberCard({
   } else if (state === 'blocked') chip = t('routing.state_blocked');
   else if (state === 'unknown') chip = t('routing.state_unknown');
   else if (state === 'excluded') chip = t('routing.state_excluded');
+  // Shown whenever the member is prefix-only, including while it serves a prefixed request.
+  const reservedPrefix = route?.reservedPrefix ?? null;
 
   const singleWeight = member.weights.length === 1 ? weights[0] : null;
   const showWeight =
@@ -166,6 +168,7 @@ export function MemberCard({
     member.name,
     member.detail,
     state === 'ineligible' ? t('routing.state_ineligible') : '',
+    reservedPrefix ? t('routing.state_reserved', { prefix: reservedPrefix }) : '',
     showNoRuntimeState ? t('routing.no_runtime_state') : '',
   ]
     .filter(Boolean)
@@ -226,6 +229,11 @@ export function MemberCard({
 
       {route?.share !== null && route?.share !== undefined ? (
         <span className={styles.share}>{t('routing.share', { share: route.share })}</span>
+      ) : null}
+      {reservedPrefix ? (
+        <span className={styles.reservedChip}>
+          {t('routing.reserved_badge', { prefix: reservedPrefix })}
+        </span>
       ) : null}
       {chip ? <span className={styles.chip}>{chip}</span> : null}
 

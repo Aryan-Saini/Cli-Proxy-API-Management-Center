@@ -149,7 +149,15 @@ export interface RoutingPlan {
 }
 
 export type RouteMemberState =
-  'serving' | 'excluded' | 'cooling' | 'blocked' | 'unknown' | 'ineligible' | 'disabled';
+  | 'serving'
+  | 'excluded'
+  | 'cooling'
+  | 'blocked'
+  | 'unknown'
+  | 'ineligible'
+  | 'disabled'
+  /** Answers only its forced model prefix, so it takes no unprefixed (shared-pool) traffic. */
+  | 'reserved';
 
 export type RouteTierState = 'active' | 'standby' | 'skipped' | 'cooling' | 'unknown';
 
@@ -158,6 +166,8 @@ export interface RouteMember {
   state: RouteMemberState;
   /** Share of the tier's traffic in percent; null when the strategy has no fixed split. */
   share: number | null;
+  /** The prefix this member is reserved for under `force-model-prefix`, else null. */
+  reservedPrefix: string | null;
 }
 
 export interface RouteTier {

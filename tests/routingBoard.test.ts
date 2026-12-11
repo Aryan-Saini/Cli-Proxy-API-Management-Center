@@ -7,6 +7,7 @@ import {
   collectModelOptions,
   draftFromBoard,
   moveMember,
+  reservedPrefix,
   resolveRoute,
   stepMember,
   tiersFromMembers,
@@ -338,10 +339,12 @@ describe('route preview', () => {
         const preview = resolveRoute(current, draft, liveCatalog, model, 0);
         expect(preview.tiers[0].members[0].state).toBe('serving');
       }
-      const invalid = ['team/team/gpt-5', ...(forceModelPrefix ? ['gpt-5'] : [])];
-      for (const model of invalid) {
-        const preview = resolveRoute(current, draft, liveCatalog, model, 0);
-        expect(preview.tiers[0].members[0].state).toBe('ineligible');
+      const invalid = resolveRoute(current, draft, liveCatalog, 'team/team/gpt-5', 0);
+      expect(invalid.tiers[0].members[0].state).toBe('ineligible');
+      if (forceModelPrefix) {
+        // Unprefixed traffic never reaches a forced-prefix member.
+        const unprefixed = resolveRoute(current, draft, liveCatalog, 'gpt-5', 0);
+        expect(unprefixed.tiers[0].members[0].state).toBe('reserved');
       }
     });
 
@@ -426,6 +429,55 @@ describe('route preview', () => {
 
     const loading = resolveRoute(current, draft, { channels: {}, credentials: {} }, 'gpt-5', 0);
     expect(loading.tiers[0].members[0].state).toBe('unknown');
+  });
+
+  test('a forced-prefix credential is reserved: outside the pool and its split', () => {
+    const current = buildRoutingBoard(RAW, [
+      ...['a', 'b', 'c'].map((name) => ({ name: `${name}.json`, type: 'codex', priority: 0 })),
+      { name: 'ag.json', type: 'codex', priority: 0 },
+    ]);
+    current.settings = { ...current.settings, strategy: 'round-robin' };
+    current.members = current.members.filter((member) => member.kind === 'credential');
+    const liveCatalog: RoutingModelCatalog = {
+      channels: {},
+      credentials: {
+        'a.json': ['gpt-5'],
+        'b.json': ['gpt-5'],
+        'c.json': ['gpt-5'],
+        'ag.json': ['ag/gpt-5', 'ag/gpt-5-mini'],
+      },
+    };
+    const ag = current.members.find((member) => member.key === 'cred:ag.json')!;
+    const draft = draftFromBoard(current);
+    const byKey = (model: string | null) =>
+      new Map(
+        resolveRoute(current, draft, liveCatalog, model, 0).tiers[0].members.map((member) => [
+          member.key,
+          member,
+        ])
+      );
+
+    current.forceModelPrefix = true;
+    expect(reservedPrefix(ag, liveCatalog, true)).toBe('ag');
+    // A known prefix (config API keys) wins over the catalog.
+    expect(reservedPrefix({ ...ag, prefix: 'team' }, liveCatalog, true)).toBe('team');
+    for (const model of [null, 'gpt-5']) {
+      const members = byKey(model);
+      expect(members.get('cred:ag.json')).toMatchObject({ state: 'reserved', share: null });
+      expect(members.get('cred:a.json')?.share).toBe(33.3);
+    }
+    expect(byKey('ag/gpt-5').get('cred:ag.json')).toMatchObject({
+      state: 'serving',
+      share: 100,
+      reservedPrefix: 'ag',
+    });
+    // An unloaded catalog says nothing yet.
+    expect(reservedPrefix(ag, { channels: {}, credentials: {} }, true)).toBeNull();
+
+    // Without force-model-prefix a prefixed member still serves unprefixed requests.
+    current.forceModelPrefix = false;
+    expect(reservedPrefix({ ...ag, prefix: 'ag' }, liveCatalog, false)).toBeNull();
+    expect(byKey(null).get('cred:ag.json')).toMatchObject({ state: 'serving', share: 25 });
   });
 
   test('fill-first has no fixed split', () => {

@@ -332,6 +332,34 @@ $label-x: $tier-pad + 1px + $index-size + 10px; // where tier names begin
   }
 }
 
+.tierReserved {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding-top: 12px;
+  padding-left: $index-size + 10px;
+  border-top: 1px dashed var(--border-color);
+
+  @include mobile {
+    padding-left: 0;
+  }
+}
+
+.tierReservedLabel {
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--text-tertiary);
+}
+
+.tierReservedMembers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+
 .tierActive {
   border-color: color-mix(in srgb, var(--viz-success) 38%, var(--border-color));
 

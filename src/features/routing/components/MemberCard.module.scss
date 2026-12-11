@@ -153,6 +153,19 @@
   white-space: nowrap;
 }
 
+/* Prefix-only member: names the one prefix it answers. */
+.reservedChip {
+  flex-shrink: 0;
+  padding: 2px 7px;
+  border: 1px solid var(--border-color);
+  border-radius: $radius-full;
+  font-family: $font-mono;
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
 .menuWrap {
   position: relative;
   flex-shrink: 0;
