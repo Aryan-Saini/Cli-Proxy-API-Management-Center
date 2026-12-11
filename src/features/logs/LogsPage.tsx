@@ -1011,14 +1011,7 @@ export function LogsPage() {
             }
           >
             <div className={styles.errorBody}>
-              {requestLogEnabled && (
-                <div>
-                  <div className="status-badge warning">
-                    {t('logs.error_logs_request_log_enabled')}
-                  </div>
-                </div>
-              )}
-
+              {/* my-changes: the hub fork lists error logs with request logging on too. */}
               {errorLogsError && <div className="error-box">{errorLogsError}</div>}
 
               <div className={styles.errorPanel}>
