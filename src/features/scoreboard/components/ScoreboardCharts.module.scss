@@ -1,0 +1,217 @@
+// Shared by ShareChart and DailyColumns. Axis ink and gridlines stay recessive; the person
+// colors come from the page (--sb-p0..3) and the gap color from --sb-surface.
+
+.chart {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.plotRow {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  height: 280px;
+}
+
+.yAxis {
+  position: relative;
+}
+
+.yTick {
+  position: absolute;
+  right: 10px;
+  transform: translateY(-50%);
+  font-family: $font-mono;
+  font-size: 11px;
+  color: var(--text-tertiary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.canvas {
+  position: relative;
+  min-width: 0;
+  touch-action: pan-y;
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.crosshair {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--text-primary);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.tooltip {
+  position: absolute;
+  top: 8px;
+  z-index: 3;
+  min-width: 180px;
+  margin-left: 12px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-primary);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.28);
+  pointer-events: none;
+  font-size: 12px;
+}
+
+.tooltipLeft {
+  margin-left: 0;
+  transform: translateX(calc(-100% - 12px));
+}
+
+.tooltipTitle {
+  margin-bottom: 4px;
+  font-family: $font-mono;
+  font-size: 11px;
+  color: var(--text-tertiary);
+}
+
+.tooltipRow {
+  display: grid;
+  grid-template-columns: 10px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 0;
+  color: var(--text-secondary);
+
+  b {
+    font-family: $font-mono;
+    font-weight: 600;
+    color: var(--text-primary);
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+}
+
+.tooltipTotal {
+  margin-top: 4px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border-color);
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.tooltipName {
+  white-space: nowrap;
+}
+
+.tooltipValue {
+  font-family: $font-mono;
+  color: var(--text-tertiary);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  min-width: 44px;
+}
+
+.swatch {
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+}
+
+.xAxis {
+  position: relative;
+  height: 16px;
+  margin-left: 44px;
+}
+
+.xTick {
+  position: absolute;
+  transform: translateX(-50%);
+  font-family: $font-mono;
+  font-size: 11px;
+  color: var(--text-tertiary);
+  white-space: nowrap;
+
+  &:first-child {
+    transform: none;
+  }
+
+  &:last-child {
+    transform: translateX(-100%);
+  }
+}
+
+// ---------- DailyColumns ----------
+
+.columnsCanvas {
+  border-bottom: 1px solid var(--border-color);
+}
+
+.gridline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--border-color);
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.columns {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: stretch;
+}
+
+.column {
+  position: relative;
+  flex: 1 1 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-width: 0;
+}
+
+.columnActive {
+  background: color-mix(in srgb, var(--text-primary) 5%, transparent);
+}
+
+.stack {
+  width: min(64%, 40px);
+  min-height: 0;
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 2px;
+}
+
+.segment {
+  flex-basis: 0;
+  min-height: 1px;
+  border-radius: 2px;
+
+  &:last-child {
+    border-radius: 4px 4px 2px 2px;
+  }
+}
+
+.columnTooltip {
+  left: 50%;
+}
+
+.xAxisColumns {
+  display: flex;
+}
+
+.xColumnTick {
+  flex: 1 1 0;
+  min-width: 0;
+  text-align: center;
+  font-family: $font-mono;
+  font-size: 11px;
+  color: var(--text-tertiary);
+  white-space: nowrap;
+  overflow: visible;
+}
